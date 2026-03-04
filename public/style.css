@@ -1,0 +1,77 @@
+/* global styles for the novel game */
+body {
+  color: #ffffff; /* white text by default */
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic Pro", Meiryo, sans-serif;
+  margin: 0;
+  padding: 1em;
+  background-color: #000; /* fallback background */
+}
+a {
+  color: #99ccff;
+}
+
+/* title screen centering */
+.title-screen {
+  text-align: center;
+  margin-top: 20vh;
+}
+.title-screen h1,
+.title-screen h2 {
+  margin: 0.5em 0;
+}
+.title-screen a {
+  display: inline-block;
+  margin-top: 1em;
+  padding: 0.5em 1em;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+.next-link {
+  display: none;
+}
+
+.textbox {
+  cursor: pointer;
+}
+
+.end-text {
+  text-align: center;
+}
+
+/* text box at bottom center */
+.textbox {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 800px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+.textbox .character {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+.textbox .content {
+  margin: 0 0.5rem;
+}
+.choices {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+}
+.choices ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.choices li {
+  margin: 0.5rem 0;
+}

@@ -1,0 +1,67 @@
+<%# inject background style based on current scene's bg key %>
+<% if @scene && @scene[:bg] && (bg = BACKGROUNDS[@scene[:bg].to_sym]) %>
+  <style>
+    body {
+    <% if bg[:image] %>
+      background: url('/<%= bg[:image] %>') no-repeat center center fixed;
+      background-size: cover;
+    <% else %>
+      background: <%= bg[:gradient] %>;
+    <% end %>
+    }
+  </style>
+<% end %>
+
+<div id="app">
+  <% if @scene[:type] == 'title' %>
+    <div class="title-screen">
+      <h1><%= @scene[:title] %></h1>
+      <h2><%= @scene[:subtitle] %></h2>
+      <a href="/scene/1">スタート</a>
+    </div>
+  <% elsif @scene[:type] == 'text' || @scene[:type] == 'dialog' %>
+    <div class="textbox">
+      <p class="character"><strong><%= @scene[:character] ? CHARACTERS[@scene[:character]][:name] : '' %></strong></p>
+      <p class="content"><%= @scene[:text] %></p>
+      <%# simply advance to next scene index %>
+      <% next_index = SCENES.index(@scene) + 1 %>
+      <% if next_index < SCENES.size %>
+        <a href="/scene/<%= next_index %>" class="next-link">つづく</a>
+        <script>
+          // clicking anywhere in textbox advances to next scene
+          document.addEventListener('DOMContentLoaded', function() {
+            var box = document.querySelector('.textbox');
+            if (box) {
+              box.addEventListener('click', function() {
+                window.location = '/scene/<%= next_index %>';
+              });
+            }
+          });
+        </script>
+      <% else %>
+        <p class="end-text">おわり</p>
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            var box = document.querySelector('.textbox');
+            if (box) {
+              box.addEventListener('click', function() {
+                window.location = '/scene/0'; // back to title
+              });
+            }
+          });
+        </script>
+      <% end %>
+    </div>
+  <% elsif @scene[:type] == 'choice' %>
+    <div class="choices">
+      <p>選択してください：</p>
+      <ul>
+        <% @scene[:choices_with_index].each do |c| %>
+          <li><a href="/scene/<%= c[:index] %>"><%= c[:text] %></a></li>
+        <% end %>
+      </ul>
+    </div>
+  <% else %>
+    <p>不明なシーンタイプ: <%= @scene[:type] %></p>
+  <% end %>
+</div>

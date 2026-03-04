@@ -1,0 +1,9 @@
+<div id="app">
+  <h1>簡易ノベルゲーム（Ruby版）</h1>
+  <p><a href="/scene/0">最初から遊ぶ</a></p>
+  <ul>
+  <% @scenes.each_with_index do |scene, i| %>
+    <li><%= i %> - <%= scene[:id] %> (<%= scene[:bg] %>)</li>
+  <% end %>
+  </ul>
+</div>
